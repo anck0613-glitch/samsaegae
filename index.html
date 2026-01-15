@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EVERYONE’S HOMERUN | Starfield Cheongna</title>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Noto Sans KR"', 'sans-serif'],
+                    },
+                    colors: {
+                        rose: {
+                            500: '#f43f5e',
+                            600: '#e11d48',
+                            700: '#be123c',
+                        },
+                        ssg: {
+                            red: '#ce0e2d',
+                        }
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-20px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        html { scroll-behavior: smooth; }
+        body { font-family: 'Noto Sans KR', sans-serif; }
+        .animate-fade-in-up {
+            animation: fadeInUp 0.8s ease-out forwards;
+            opacity: 0;
+            transform: translateY(20px);
+        }
+        @keyframes fadeInUp {
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .text-glow {
+            text-shadow: 0 0 20px rgba(244, 63, 94, 0.5);
+        }
+        .bg-gradient-radial {
+            background-image: radial-gradient(var(--tw-gradient-stops));
+        }
+    </style>
+</head>
+<body class="min-h-screen bg-slate-950 text-white selection:bg-rose-500 selection:text-white overflow-x-hidden">
+
+    <!-- Navigation -->
+    <nav id="navbar" class="fixed w-full z-50 transition-all duration-300 py-6 border-b border-transparent">
+        <div class="container mx-auto px-6 flex justify-between items-center">
+            <div class="flex items-center gap-2">
+                <i data-lucide="rocket" class="w-8 h-8 text-rose-500"></i>
+                <div class="flex flex-col">
+                    <span class="text-xl font-bold tracking-tighter leading-none">EVERYONE’S HOMERUN</span>
+                    <span class="text-[10px] text-slate-400 font-medium tracking-widest">AT STARFIELD CHEONGNA</span>
+                </div>
+            </div>
+            
+            <div class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-300">
+                <a href="#vision" class="hover:text-rose-500 transition-colors">비전 & 철학</a>
+                <a href="#attractions" class="hover:text-rose-500 transition-colors">핵심 기능</a>
+                <a href="#values" class="hover:text-rose-500 transition-colors">고객 가치</a>
+                <button class="bg-rose-600 hover:bg-rose-700 text-white px-6 py-2 rounded-full transition-all transform hover:scale-105 shadow-lg shadow-rose-600/20">
+                    입장권 예매
+                </button>
+            </div>
+
+            <button id="menu-btn" class="md:hidden text-white">
+                <i data-lucide="menu"></i>
+            </button>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden absolute top-full left-0 w-full bg-slate-900 border-t border-slate-800 p-6 flex flex-col gap-4 shadow-2xl">
+            <a href="#vision" class="text-slate-300 hover:text-rose-500 mobile-link">비전 & 철학</a>
+            <a href="#attractions" class="text-slate-300 hover:text-rose-500 mobile-link">핵심 기능</a>
+            <a href="#values" class="text-slate-300 hover:text-rose-500 mobile-link">고객 가치</a>
+            <button class="bg-rose-600 w-full py-3 rounded-lg font-bold">입장권 예매</button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="relative min-h-screen flex items-center justify-center overflow-hidden">
+        <!-- Background Elements -->
+        <div class="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1451187580459-43490279c0fa?q=80&w=2000&auto=format&fit=crop')] bg-cover bg-center opacity-30"></div>
+        <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/60 to-slate-900/80"></div>
+        <div class="absolute inset-0 bg-gradient-radial from-rose-900/10 via-transparent to-transparent opacity-50 animate-pulse-slow"></div>
+        
+        <div class="container mx-auto px-6 relative z-10 pt-20 text-center md:text-left">
+            <div class="max-w-5xl space-y-8 animate-fade-in-up">
+                <!-- Paradigm Shift Badge -->
+                <div class="inline-flex items-center gap-2 px-4 py-1.5 border border-rose-500/30 rounded-full bg-rose-500/10 backdrop-blur-sm text-rose-300 text-xs md:text-sm font-semibold tracking-wide mb-2 mx-auto md:mx-0">
+                    <i data-lucide="zap" class="w-4 h-4 fill-current"></i> 
+                    PARADIGM SHIFT: 경기 중심 공간 ➔ 시간 체류형 엔터테인먼트 생태계
+                </div>
+
+                <h1 class="text-5xl md:text-7xl font-black leading-tight tracking-tight">
+                    Everyone's <br />
+                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-rose-500 via-rose-400 to-orange-500 text-glow"> 
+                    HOMERUN
+                    </span>
+                </h1>
+                
+                <p class="text-lg md:text-2xl text-slate-300 font-light leading-relaxed max-w-3xl mx-auto md:mx-0 border-l-4 border-rose-600 pl-6">
+                    스포츠 문화를 중심으로 휴식, 미디어 예술, 어트랙션이 결합된<br class="hidden md:block"/>
+                    <b>세상에 없던 몰입형 복합 문화 공간</b>을 만나보세요.
+                </p>
+
+                <div class="flex flex-col sm:flex-row gap-4 pt-6 justify-center md:justify-start">
+                    <button class="bg-rose-600 hover:bg-rose-700 text-white px-8 py-4 rounded-full text-lg font-bold transition-all flex items-center justify-center gap-2 group shadow-xl shadow-rose-900/20">
+                        파크 둘러보기 
+                        <i data-lucide="chevron-right" class="w-5 h-5 group-hover:translate-x-1 transition-transform"></i>
+                    </button>
+                    <button class="border border-slate-600 hover:border-white text-slate-300 hover:text-white px-8 py-4 rounded-full text-lg font-medium transition-all backdrop-blur-sm">
+                        컨셉 필름 보기
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Scroll Indicator -->
+        <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 animate-bounce text-slate-500">
+            <i data-lucide="chevron-down" class="w-8 h-8"></i>
+        </div>
+    </header>
+
+    <!-- Paradigm Shift & Vision Section -->
+    <section id="vision" class="py-24 bg-slate-950 relative border-t border-slate-900">
+        <div class="container mx-auto px-6">
+            <div class="grid md:grid-cols-2 gap-16 items-center">
+                <div class="space-y-8">
+                    <div class="inline-block text-rose-500 font-bold tracking-widest text-sm uppercase mb-2">Transformation</div>
+                    <h2 class="text-4xl font-bold leading-tight">
+                        야구 애호가가 아니더라도<br/>
+                        <span class="text-rose-500">모두가 홈런 같은 하루</span>
+                    </h2>
+                    <p class="text-slate-400 text-lg leading-relaxed">
+                        우리는 '야구'라는 콘텐츠를 재해석하여 스포츠 팬이 아니더라도 누구나 즐길 수 있는 
+                        엔터테인먼트 경험을 제공합니다. 
+                        특별한 이벤트가 없어도 방문하고 싶은 색다른 공간, 
+                        티켓이 없어도 모두가 하나 되는 곳입니다.
+                    </p>
+                    
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-8">
+                        <div class="bg-slate-900/50 p-5 rounded-xl border border-slate-800">
+                            <div class="text-rose-500 font-bold mb-1">BEFORE</div>
+                            <div class="text-slate-500 text-sm">경기 관람 중심</div>
+                            <div class="text-slate-500 text-sm">티켓 소지자 한정</div>
+                        </div>
+                        <div class="bg-slate-800 p-5 rounded-xl border border-rose-500/30 relative overflow-hidden">
+                            <div class="absolute top-0 right-0 p-2 opacity-10"><i data-lucide="star" class="w-12 h-12"></i></div>
+                            <div class="text-rose-400 font-bold mb-1">AFTER</div>
+                            <div class="text-white font-medium">시간 체류형 엔터테인먼트</div>
+                            <div class="text-slate-300 text-sm">일상적 문화 소비 공간</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="relative h-[500px] rounded-2xl overflow-hidden shadow-2xl group border border-slate-800">
+                    <img 
+                        src="https://images.unsplash.com/photo-1504639725590-34d0984388bd?q=80&w=1000&auto=format&fit=crop" 
+                        alt="Digital Art Exhibition" 
+                        class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+                    />
+                    <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-transparent to-transparent opacity-90"></div>
+                    <div class="absolute bottom-0 left-0 w-full p-8 bg-slate-900/80 backdrop-blur-md border-t border-slate-800">
+                        <div class="flex items-center gap-4">
+                            <div class="bg-rose-600 p-3 rounded-full">
+                                <i data-lucide="infinity" class="w-6 h-6 text-white"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-bold">Infinite Experience</h3>
+                                <p class="text-sm text-slate-400">경기장 그 이상의 가치</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Attractions Section -->
+    <section id="attractions" class="py-24 bg-slate-900 relative">
+        <!-- Background Pattern -->
+        <div class="absolute top-0 left-0 w-full h-full overflow-hidden opacity-5 pointer-events-none">
+            <div class="absolute w-96 h-96 bg-rose-500 rounded-full blur-[100px] -top-20 -left-20"></div>
+            <div class="absolute w-96 h-96 bg-blue-500 rounded-full blur-[100px] bottom-0 right-0"></div>
+        </div>
+
+        <div class="container mx-auto px-6 relative z-10">
+            <div class="text-center max-w-2xl mx-auto mb-16">
+                <h2 class="text-sm font-bold text-rose-500 tracking-widest uppercase mb-3">Core Features</h2>
+                <h3 class="text-4xl font-bold mb-4">특별한 하루를 위한 3가지 기능</h3>
+                <p class="text-slate-400">청라 돔과 스타필드가 제공하는 독보적인 콘텐츠를 확인하세요.</p>
+            </div>
+
+            <div class="grid lg:grid-cols-3 gap-8">
+                
+                <!-- Feature 1: 우주 테마 휴게 공간 -->
+                <div class="group flex flex-col bg-slate-950 rounded-2xl overflow-hidden hover:-translate-y-2 transition-all duration-300 shadow-xl border border-slate-800 hover:border-rose-500/50">
+                    <div class="h-64 overflow-hidden relative">
+                        <div class="absolute top-4 left-4 bg-slate-900/90 backdrop-blur text-white text-xs font-bold px-3 py-1 rounded-full z-10 uppercase border border-slate-600 flex items-center gap-1">
+                            <i data-lucide="moon" class="w-3 h-3"></i> Rest Area
+                        </div>
+                        <img 
+                            src="우주 테마 휴게 공간.png" 
+                            onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1534237710431-e2fc698436d0?q=80&w=1000&auto=format&fit=crop';"
+                            alt="우주 테마 휴게 공간" 
+                            class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+                        />
+                        <div class="absolute inset-0 bg-black/40 group-hover:bg-black/10 transition-colors"></div>
+                    </div>
+                    <div class="p-8 flex-1 flex flex-col">
+                        <h4 class="text-2xl font-bold mb-3 group-hover:text-rose-500 transition-colors">우주 테마 휴게 공간</h4>
+                        <div class="w-12 h-1 bg-rose-600 mb-4"></div>
+                        <p class="text-slate-400 leading-relaxed mb-6 text-sm flex-1">
+                            경기가 없을 때, <span class="text-white font-medium">청라 돔 천장 전체에 우주 테마 프로젝션 맵핑</span>이 상영됩니다. 
+                            관람석과 그라운드 일부에서 밤하늘을 보듯 자유롭게 휴식을 즐기세요.
+                        </p>
+                        <ul class="text-xs text-white space-y-2 mb-6 bg-slate-900 p-4 rounded-lg">
+                            <li class="flex gap-2"><i data-lucide="check" class="w-4 h-4 text-rose-500"></i> 초대형 프로젝션 맵핑</li>
+                            <li class="flex gap-2"><i data-lucide="check" class="w-4 h-4 text-rose-500"></i> 그라운드 힐링 존 운영</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Feature 2: 뷰잉 파티 & 미디어 아트 -->
+                <div class="group flex flex-col bg-slate-950 rounded-2xl overflow-hidden hover:-translate-y-2 transition-all duration-300 shadow-xl border border-slate-800 hover:border-rose-500/50">
+                    <div class="h-64 overflow-hidden relative">
+                        <div class="absolute top-4 left-4 bg-slate-900/90 backdrop-blur text-white text-xs font-bold px-3 py-1 rounded-full z-10 uppercase border border-slate-600 flex items-center gap-1">
+                            <i data-lucide="monitor-play" class="w-3 h-3"></i> Culture
+                        </div>
+                        <img 
+                            src="뷰잉파티&미디어아트.png" 
+                            onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1492684223066-81342ee5ff30?q=80&w=1000&auto=format&fit=crop';"
+                            alt="뷰잉 파티 & 미디어 아트" 
+                            class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+                        />
+                        <div class="absolute inset-0 bg-black/40 group-hover:bg-black/10 transition-colors"></div>
+                    </div>
+                    <div class="p-8 flex-1 flex flex-col">
+                        <h4 class="text-2xl font-bold mb-3 group-hover:text-rose-500 transition-colors">뷰잉 파티 & 미디어 아트</h4>
+                        <div class="w-12 h-1 bg-rose-600 mb-4"></div>
+                        <p class="text-slate-400 leading-relaxed mb-6 text-sm flex-1">
+                            티켓이 매진된 날엔 별도 공간의 대형 스크린에서 <span class="text-white font-medium">라이브 중계 뷰잉 파티</span>를, 
+                            비경기일엔 동일 공간에서 <span class="text-white font-medium">대형 미디어 아트 전시</span>를 관람할 수 있습니다.
+                        </p>
+                         <ul class="text-xs text-white space-y-2 mb-6 bg-slate-900 p-4 rounded-lg">
+                            <li class="flex gap-2"><i data-lucide="check" class="w-4 h-4 text-rose-500"></i> 실시간 응원전 (매진 시)</li>
+                            <li class="flex gap-2"><i data-lucide="check" class="w-4 h-4 text-rose-500"></i> 상시 미디어 전시 (비경기일)</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Feature 3: XR 라이드 어트랙션 -->
+                <div class="group flex flex-col bg-slate-950 rounded-2xl overflow-hidden hover:-translate-y-2 transition-all duration-300 shadow-xl border border-slate-800 hover:border-rose-500/50">
+                    <div class="h-64 overflow-hidden relative">
+                        <div class="absolute top-4 left-4 bg-slate-900/90 backdrop-blur text-white text-xs font-bold px-3 py-1 rounded-full z-10 uppercase border border-slate-600 flex items-center gap-1">
+                            <i data-lucide="gamepad-2" class="w-3 h-3"></i> Attraction
+                        </div>
+                        <img 
+                            src="xr라이드.png" 
+                            alt="XR 라이드 어트랙션" 
+                            class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+                        />
+                        <div class="absolute inset-0 bg-black/40 group-hover:bg-black/10 transition-colors"></div>
+                    </div>
+                    <div class="p-8 flex-1 flex flex-col">
+                        <h4 class="text-2xl font-bold mb-3 group-hover:text-rose-500 transition-colors">XR 라이드 어트랙션</h4>
+                        <div class="w-12 h-1 bg-rose-600 mb-4"></div>
+                        <p class="text-slate-400 leading-relaxed mb-6 text-sm flex-1">
+                            스타필드 내부에서 <span class="text-white font-medium">청라돔 우주선</span>을 타고 랜더스와 함께 우주를 모험하세요. 
+                            실감나는 4D 영상 라이드가 돔 구장 상공으로 여러분을 안내합니다.
+                        </p>
+                        <ul class="text-xs text-white space-y-2 mb-6 bg-slate-900 p-4 rounded-lg">
+                            <li class="flex gap-2"><i data-lucide="check" class="w-4 h-4 text-rose-500"></i> 4D 모션 체어 & VR</li>
+                            <li class="flex gap-2"><i data-lucide="check" class="w-4 h-4 text-rose-500"></i> 스타필드 내부 탑승</li>
+                        </ul>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Values & Differentiators -->
+    <section id="values" class="py-24 bg-slate-950 relative overflow-hidden">
+        <!-- Background Decorative Elements -->
+        <div class="absolute top-0 right-0 w-1/3 h-full bg-gradient-to-l from-rose-900/10 to-transparent pointer-events-none"></div>
+        <div class="absolute bottom-0 left-0 w-96 h-96 bg-blue-900/10 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="container mx-auto px-6 relative z-10">
+            <div class="grid lg:grid-cols-2 gap-16">
+                <div>
+                    <h2 class="text-4xl font-bold mb-8">고객에게 전하는<br/>새로운 가치</h2>
+                    <div class="space-y-6">
+                        
+                        <!-- Value Item 1 -->
+                        <div class="flex items-center gap-6 p-6 rounded-xl bg-slate-900/60 border border-slate-800 hover:bg-slate-900 transition-colors group">
+                            <div class="bg-slate-800 p-3 rounded-lg text-rose-500 group-hover:text-white group-hover:bg-rose-600 transition-all">
+                                <i data-lucide="armchair" class="w-6 h-6"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-xl font-bold mb-1">감각적 공간에서의 휴식</h4>
+                                <p class="text-slate-400 text-sm">새로운 형태의 몰입형 힐링</p>
+                            </div>
+                        </div>
+
+                        <!-- Value Item 2 -->
+                        <div class="flex items-center gap-6 p-6 rounded-xl bg-slate-900/60 border border-slate-800 hover:bg-slate-900 transition-colors group">
+                            <div class="bg-slate-800 p-3 rounded-lg text-rose-500 group-hover:text-white group-hover:bg-rose-600 transition-all">
+                                <i data-lucide="users" class="w-6 h-6"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-xl font-bold mb-1">소속감 및 현장감</h4>
+                                <p class="text-slate-400 text-sm">일상 속에서 소비하는 스포츠 문화</p>
+                            </div>
+                        </div>
+
+                        <!-- Value Item 3 -->
+                        <div class="flex items-center gap-6 p-6 rounded-xl bg-slate-900/60 border border-slate-800 hover:bg-slate-900 transition-colors group">
+                            <div class="bg-slate-800 p-3 rounded-lg text-rose-500 group-hover:text-white group-hover:bg-rose-600 transition-all">
+                                <i data-lucide="sparkles" class="w-6 h-6"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-xl font-bold mb-1">색다른 몰입과 재미</h4>
+                                <p class="text-slate-400 text-sm">엔터테인먼트로 재해석된 야구</p>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+                
+                <div class="bg-gradient-to-br from-slate-900 to-slate-950 rounded-3xl p-10 flex flex-col justify-center border border-slate-800 shadow-2xl relative overflow-hidden">
+                    <div class="absolute top-0 right-0 p-10 opacity-5"><i data-lucide="rocket" class="w-32 h-32 text-rose-500"></i></div>
+                    
+                    <div class="flex items-center gap-2 mb-8 text-rose-500">
+                        <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                        <span class="font-bold tracking-widest text-sm">WHY VISIT?</span>
+                    </div>
+                    <h3 class="text-3xl font-bold mb-6">차별화된 경험</h3>
+                    <ul class="space-y-5 mb-8">
+                        <li class="flex gap-4 items-start text-slate-300">
+                            <i data-lucide="check-circle-2" class="w-5 h-5 text-rose-500 flex-shrink-0 mt-0.5"></i>
+                            <span class="leading-relaxed text-sm">특별한 이벤트가 없어도 방문하고 싶은 <strong class="text-white">상시 운영 공간</strong></span>
+                        </li>
+                        <li class="flex gap-4 items-start text-slate-300">
+                            <i data-lucide="check-circle-2" class="w-5 h-5 text-rose-500 flex-shrink-0 mt-0.5"></i>
+                            <span class="leading-relaxed text-sm">티켓 소유 여부에 따라 갈리던 관람 경험을 해소해 <strong class="text-white">접근성 확대</strong></span>
+                        </li>
+                        <li class="flex gap-4 items-start text-slate-300">
+                            <i data-lucide="check-circle-2" class="w-5 h-5 text-rose-500 flex-shrink-0 mt-0.5"></i>
+                            <span class="leading-relaxed text-sm">스포츠 비팬도 즐길 수 있는 최초의 <strong class="text-white">엔터테인먼트 야구 경험</strong></span>
+                        </li>
+                    </ul>
+                    <button class="w-full bg-slate-800 text-white font-bold py-4 rounded-xl hover:bg-rose-600 transition-colors flex justify-center items-center gap-2 border border-slate-700 hover:border-transparent">
+                        <i data-lucide="map-pin" class="w-5 h-5"></i>
+                        스타필드 청라 오시는 길
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-black py-12 border-t border-slate-900">
+        <div class="container mx-auto px-6">
+            <div class="grid md:grid-cols-4 gap-8 mb-8">
+                <div class="col-span-1 md:col-span-2">
+                    <div class="flex items-center gap-2 mb-4">
+                        <i data-lucide="rocket" class="w-6 h-6 text-slate-500"></i>
+                        <span class="text-xl font-bold text-slate-500">EVERYONE’S HOMERUN</span>
+                    </div>
+                    <p class="text-slate-600 text-sm leading-relaxed max-w-xs">
+                        인천광역시 서구 청라동 스타필드 청라<br/>
+                        SSG 랜더스 돔 구장 내 복합 문화 공간
+                    </p>
+                </div>
+                <div>
+                    <h5 class="text-white font-bold mb-4">Facilities</h5>
+                    <ul class="text-slate-600 text-sm space-y-2">
+                        <li><a href="#" class="hover:text-rose-500 transition-colors">청라 돔 구장</a></li>
+                        <li><a href="#" class="hover:text-rose-500 transition-colors">스타필드 몰</a></li>
+                        <li><a href="#" class="hover:text-rose-500 transition-colors">XR 어트랙션 존</a></li>
+                        <li><a href="#" class="hover:text-rose-500 transition-colors">미디어 아트 홀</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h5 class="text-white font-bold mb-4">Support</h5>
+                    <ul class="text-slate-600 text-sm space-y-2">
+                        <li><a href="#" class="hover:text-rose-500 transition-colors">이용 안내</a></li>
+                        <li><a href="#" class="hover:text-rose-500 transition-colors">오시는 길</a></li>
+                        <li><a href="#" class="hover:text-rose-500 transition-colors">제휴/대관 문의</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-slate-900 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
+                <p class="text-slate-700 text-sm">© 2027 Starfield Cheongna x SSG Landers. All rights reserved.</p>
+                <div class="flex gap-4">
+                   <div class="w-8 h-8 rounded-full bg-slate-900 flex items-center justify-center text-slate-600 hover:text-white hover:bg-rose-600 transition-all cursor-pointer">
+                       <i data-lucide="instagram" class="w-4 h-4"></i>
+                   </div>
+                   <div class="w-8 h-8 rounded-full bg-slate-900 flex items-center justify-center text-slate-600 hover:text-white hover:bg-rose-600 transition-all cursor-pointer">
+                       <i data-lucide="youtube" class="w-4 h-4"></i>
+                   </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+
+        // Navbar Scroll Effect
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('bg-slate-950/95', 'backdrop-blur-md', 'border-slate-800');
+                navbar.classList.remove('py-6', 'border-transparent');
+                navbar.classList.add('py-4');
+            } else {
+                navbar.classList.remove('bg-slate-950/95', 'backdrop-blur-md', 'border-slate-800', 'py-4');
+                navbar.classList.add('py-6', 'border-transparent');
+            }
+        });
+
+        // Mobile Menu Toggle
+        const menuBtn = document.getElementById('menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+        let isMenuOpen = false;
+
+        menuBtn.addEventListener('click', () => {
+            isMenuOpen = !isMenuOpen;
+            if (isMenuOpen) {
+                mobileMenu.classList.remove('hidden');
+                menuBtn.innerHTML = '<i data-lucide="x"></i>';
+                lucide.createIcons();
+            } else {
+                mobileMenu.classList.add('hidden');
+                menuBtn.innerHTML = '<i data-lucide="menu"></i>';
+                lucide.createIcons();
+            }
+        });
+
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                isMenuOpen = false;
+                mobileMenu.classList.add('hidden');
+                menuBtn.innerHTML = '<i data-lucide="menu"></i>';
+                lucide.createIcons();
+            });
+        });
+    </script>
+</body>
+</html>
